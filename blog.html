@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Blog — thoughts on design, technology, and creativity">
+  <title>Blog — Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-blog">
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand">Portfolio</a>
+      <button class="navbar__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navbar-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="navbar__nav" id="navbar-menu">
+        <li><a href="index.html" class="navbar__link" data-page="index">Home</a></li>
+        <li><a href="about.html" class="navbar__link" data-page="about">About</a></li>
+        <li><a href="education.html" class="navbar__link" data-page="education">Education</a></li>
+        <li><a href="works.html" class="navbar__link" data-page="works">Works</a></li>
+        <li><a href="blog.html" class="navbar__link" data-page="blog">Blog</a></li>
+        <li><a href="photography.html" class="navbar__link" data-page="photography">Photography</a></li>
+        <li><a href="contact.html" class="navbar__link" data-page="contact">Contact</a></li>
+      </ul>
+      <button class="navbar__theme-toggle" aria-label="Toggle dark mode" id="theme-toggle">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="hero">
+      <div class="container container--narrow">
+        <h1 class="fade-in">Blog</h1>
+        <p class="fade-in">Thoughts on design systems, web development, UX research, and creative technology.</p>
+      </div>
+    </section>
+
+    <!-- ===== FILTER BUTTONS ===== -->
+    <section>
+      <div class="container container--narrow">
+        <div class="flex flex--center mb--2xl">
+          <button class="btn btn--secondary btn--sm" data-filter="all">All</button>
+          <button class="btn btn--secondary btn--sm" data-filter="design">Design</button>
+          <button class="btn btn--secondary btn--sm" data-filter="development">Development</button>
+          <button class="btn btn--secondary btn--sm" data-filter="research">Research</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ARTICLES ===== -->
+    <section>
+      <div class="container container--narrow">
+        <div class="grid grid--1" style="--gap: var(--space-2xl);">
+          <!-- Article 1 -->
+          <article class="card fade-in" data-category="design">
+            <div class="card__header">
+              <h2 class="card__title">Designing Better Form Experiences</h2>
+              <p class="card__subtitle">May 15, 2026 · Design, UX · 5 min read</p>
+            </div>
+            <p class="card__content">Forms are often overlooked in design, yet they're crucial for conversion. In this post, I share 5 patterns that have improved form completion rates by 25% across multiple projects: clear labeling, progressive disclosure, inline validation, smart defaults, and error prevention.</p>
+            <div class="card__footer">
+              <a href="#">Read Article →</a>
+            </div>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="card fade-in" data-category="development">
+            <div class="card__header">
+              <h2 class="card__title">Building Accessible Web Components</h2>
+              <p class="card__subtitle">May 8, 2026 · Development, Accessibility · 8 min read</p>
+            </div>
+            <p class="card__content">Accessibility is not an afterthought. This deep-dive covers ARIA attributes, keyboard navigation, focus management, and testing strategies. Learn how to build components that work for everyone, including screen reader users and those navigating with keyboard only.</p>
+            <div class="card__footer">
+              <a href="#">Read Article →</a>
+            </div>
+          </article>
+
+          <!-- Article 3 -->
+          <article class="card fade-in" data-category="research">
+            <div class="card__header">
+              <h2 class="card__title">Insights from 100+ User Interviews</h2>
+              <p class="card__subtitle">April 28, 2026 · Research, UX · 12 min read</p>
+            </div>
+            <p class="card__content">I conducted 100+ interviews across different demographics to understand how people use productivity apps. Surprising findings included the importance of undo/redo, personalization fatigue, and the value of keyboard shortcuts for power users.</p>
+            <div class="card__footer">
+              <a href="#">Read Article →</a>
+            </div>
+          </article>
+
+          <!-- Article 4 -->
+          <article class="card fade-in" data-category="design">
+            <div class="card__header">
+              <h2 class="card__title">Color in User Interfaces: Beyond Aesthetics</h2>
+              <p class="card__subtitle">April 15, 2026 · Design, Theory · 6 min read</p>
+            </div>
+            <p class="card__content">Color is a powerful communication tool. This article explores color psychology, cultural considerations, and WCAG contrast requirements. I also share the exact process for building accessible, intentional color palettes.</p>
+            <div class="card__footer">
+              <a href="#">Read Article →</a>
+            </div>
+          </article>
+
+          <!-- Article 5 -->
+          <article class="card fade-in" data-category="development">
+            <div class="card__header">
+              <h2 class="card__title">Performance Optimization: Lessons from Refactoring</h2>
+              <p class="card__subtitle">April 1, 2026 · Development, Performance · 9 min read</p>
+            </div>
+            <p class="card__content">Improved page load time by 60% through systematic optimization. This post breaks down bundle size reduction, code splitting, image optimization, and caching strategies. Includes real metrics and tools I used.</p>
+            <div class="card__footer">
+              <a href="#">Read Article →</a>
+            </div>
+          </article>
+
+          <!-- Article 6 -->
+          <article class="card fade-in" data-category="research">
+            <div class="card__header">
+              <h2 class="card__title">The Psychology of Empty States</h2>
+              <p class="card__subtitle">March 18, 2026 · Research, UX · 7 min read</p>
+            </div>
+            <p class="card__content">Empty states are often ignored, but they're critical touchpoints. Explore how well-designed empty states reduce user confusion, set expectations, and create delightful moments. Includes patterns and examples.</p>
+            <div class="card__footer">
+              <a href="#">Read Article →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SUBSCRIBE CTA ===== -->
+    <section class="fade-in">
+      <div class="container container--narrow text--center">
+        <h2>Stay Updated</h2>
+        <p>Subscribe to get new articles delivered to your inbox monthly.</p>
+        <form class="flex flex--col flex--center" style="max-width: 400px;">
+          <input 
+            type="email" 
+            placeholder="your@email.com" 
+            required 
+            aria-label="Email address"
+            style="margin-bottom: var(--space-md);"
+          >
+          <button type="submit" class="btn btn--primary" style="align-self: stretch;">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__copyright">&copy; 2026 Portfolio. All rights reserved.</p>
+      <ul class="footer__social">
+        <li>
+          <a href="https://github.com" class="footer__social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+            <span>💻</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://linkedin.com" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <span>🔗</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:hello@example.com" class="footer__social-link" aria-label="Email">
+            <span>✉️</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://scholar.google.com" class="footer__social-link" aria-label="Google Scholar" target="_blank" rel="noopener noreferrer">
+            <span>📚</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    /**
+     * Article filter functionality
+     * Filters articles by category using data-category attribute
+     */
+    document.querySelectorAll('[data-filter]').forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        const articles = document.querySelectorAll('article[data-category]');
+        
+        // Update active button
+        document.querySelectorAll('[data-filter]').forEach(btn => {
+          btn.classList.remove('btn--primary');
+          btn.classList.add('btn--secondary');
+        });
+        button.classList.remove('btn--secondary');
+        button.classList.add('btn--primary');
+        
+        // Filter articles
+        articles.forEach(article => {
+          if (filter === 'all' || article.dataset.category === filter) {
+            article.style.display = 'block';
+          } else {
+            article.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

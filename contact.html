@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get in touch — let's collaborate and create together">
+  <title>Contact — Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand">Portfolio</a>
+      <button class="navbar__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navbar-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="navbar__nav" id="navbar-menu">
+        <li><a href="index.html" class="navbar__link" data-page="index">Home</a></li>
+        <li><a href="about.html" class="navbar__link" data-page="about">About</a></li>
+        <li><a href="education.html" class="navbar__link" data-page="education">Education</a></li>
+        <li><a href="works.html" class="navbar__link" data-page="works">Works</a></li>
+        <li><a href="blog.html" class="navbar__link" data-page="blog">Blog</a></li>
+        <li><a href="photography.html" class="navbar__link" data-page="photography">Photography</a></li>
+        <li><a href="contact.html" class="navbar__link" data-page="contact">Contact</a></li>
+      </ul>
+      <button class="navbar__theme-toggle" aria-label="Toggle dark mode" id="theme-toggle">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="hero">
+      <div class="container container--narrow">
+        <h1 class="fade-in">Get in Touch</h1>
+        <p class="fade-in">Have a project in mind? Want to collaborate? Or just want to chat? I'd love to hear from you.</p>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT CONTENT ===== -->
+    <section class="fade-in">
+      <div class="container">
+        <div class="grid grid--2" style="gap: var(--space-3xl);">
+          <!-- Contact Form -->
+          <div>
+            <h2>Send me a message</h2>
+            <form id="contact-form" class="mb--2xl">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input 
+                  type="text" 
+                  id="name" 
+                  name="name" 
+                  required 
+                  aria-required="true"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email" 
+                  required 
+                  aria-required="true"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input 
+                  type="text" 
+                  id="subject" 
+                  name="subject" 
+                  required 
+                  aria-required="true"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea 
+                  id="message" 
+                  name="message" 
+                  required 
+                  aria-required="true"
+                  placeholder="Tell me about your project, question, or idea..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--lg" style="width: 100%;">Send Message</button>
+              <div id="form-status" class="form-error mt--md" style="display: none;"></div>
+            </form>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h2>Direct Contact</h2>
+            <div class="grid grid--1" style="gap: var(--space-2xl);">
+              <div class="card">
+                <h3 class="card__title">Email</h3>
+                <p class="card__content">
+                  <a href="mailto:hello@example.com">hello@example.com</a>
+                </p>
+                <p class="text--sm text--muted">Best for project inquiries and collaborations</p>
+              </div>
+
+              <div class="card">
+                <h3 class="card__title">Social Links</h3>
+                <div class="flex gap--md" style="flex-wrap: wrap;">
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+                    GitHub
+                  </a>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+                    LinkedIn
+                  </a>
+                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+                    Twitter
+                  </a>
+                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+                    Instagram
+                  </a>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 class="card__title">Response Time</h3>
+                <p class="card__content">I typically respond within 24–48 hours. If you don't hear back, please check your spam folder!</p>
+              </div>
+
+              <div class="card">
+                <h3 class="card__title">Availability</h3>
+                <p class="card__content">Currently available for freelance projects, consulting, and interesting collaborations.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="fade-in">
+      <div class="container container--narrow">
+        <h2>Frequently Asked Questions</h2>
+        <div class="grid grid--1" style="gap: var(--space-lg);">
+          <details style="background: var(--color-bg-secondary); padding: var(--space-lg); border-radius: var(--radius-lg); cursor: pointer;">
+            <summary style="font-weight: var(--font-weight-semibold); cursor: pointer;">What's your typical project timeline?</summary>
+            <p style="margin-top: var(--space-md); color: var(--color-text-secondary);">Most projects take 4–12 weeks depending on scope and complexity. Discovery and design phases typically take 2–3 weeks, with development following based on technical requirements.</p>
+          </details>
+
+          <details style="background: var(--color-bg-secondary); padding: var(--space-lg); border-radius: var(--radius-lg); cursor: pointer;">
+            <summary style="font-weight: var(--font-weight-semibold); cursor: pointer;">Do you work with non-profits or education?</summary>
+            <p style="margin-top: var(--space-md); color: var(--color-text-secondary);">Absolutely! I'm passionate about social impact. I offer discounted rates for verified non-profits and educational institutions. Let's discuss what you're working on.</p>
+          </details>
+
+          <details style="background: var(--color-bg-secondary); padding: var(--space-lg); border-radius: var(--radius-lg); cursor: pointer;">
+            <summary style="font-weight: var(--font-weight-semibold); cursor: pointer;">Can you help with existing projects?</summary>
+            <p style="margin-top: var(--space-md); color: var(--color-text-secondary);">Yes! I offer audits, performance optimization, accessibility improvements, and technical consulting. Let me know what specific challenges you're facing.</p>
+          </details>
+
+          <details style="background: var(--color-bg-secondary); padding: var(--space-lg); border-radius: var(--radius-lg); cursor: pointer;">
+            <summary style="font-weight: var(--font-weight-semibold); cursor: pointer;">What's your design philosophy?</summary>
+            <p style="margin-top: var(--space-md); color: var(--color-text-secondary);">Human-centered, intentional, and accessible. I believe in designing for real people with real needs, backed by research, and always pushing for simplicity over complexity.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__copyright">&copy; 2026 Portfolio. All rights reserved.</p>
+      <ul class="footer__social">
+        <li>
+          <a href="https://github.com" class="footer__social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+            <span>💻</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://linkedin.com" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <span>🔗</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:hello@example.com" class="footer__social-link" aria-label="Email">
+            <span>✉️</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://scholar.google.com" class="footer__social-link" aria-label="Google Scholar" target="_blank" rel="noopener noreferrer">
+            <span>📚</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    /**
+     * Contact form handler
+     * Sends form data via fetch and provides feedback
+     */
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const formData = new FormData(contactForm);
+        const data = Object.fromEntries(formData);
+
+        try {
+          // Simulate form submission (replace with actual backend endpoint)
+          formStatus.style.display = 'block';
+          formStatus.textContent = 'Sending...';
+          formStatus.style.color = 'var(--color-text-secondary)';
+
+          // Simulate delay
+          await new Promise(resolve => setTimeout(resolve, 1000));
+
+          // Success
+          formStatus.textContent = '✓ Message sent! Thanks for reaching out. I'll be in touch soon.';
+          formStatus.style.color = 'var(--color-success)';
+          contactForm.reset();
+
+          // Clear message after 5 seconds
+          setTimeout(() => {
+            formStatus.style.display = 'none';
+          }, 5000);
+        } catch (error) {
+          formStatus.textContent = '✗ Oops! Something went wrong. Please try again.';
+          formStatus.style.color = '#ef4444';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

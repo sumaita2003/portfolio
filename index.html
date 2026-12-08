@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="font-alt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio — designer, developer, and creative technologist">
+  <title>Home — Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-home">
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand">Portfolio</a>
+      <button class="navbar__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navbar-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="navbar__nav" id="navbar-menu">
+        <li><a href="index.html" class="navbar__link" data-page="index">Home</a></li>
+        <li><a href="about.html" class="navbar__link" data-page="about">About</a></li>
+        <li><a href="education.html" class="navbar__link" data-page="education">Education</a></li>
+        <li><a href="works.html" class="navbar__link" data-page="works">Works</a></li>
+        <li><a href="blog.html" class="navbar__link" data-page="blog">Blog</a></li>
+        <li><a href="photography.html" class="navbar__link" data-page="photography">Photography</a></li>
+        <li><a href="contact.html" class="navbar__link" data-page="contact">Contact</a></li>
+      </ul>
+      <button class="navbar__theme-toggle" aria-label="Toggle dark mode" id="theme-toggle">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="container container--narrow">
+        <h1 class="fade-in">Welcome to My Space</h1>
+        <p class="fade-in">A linguistics student documenting research, ideas, and observations.</p>
+        <a href="contact.html" class="btn btn--primary fade-in">Let's Talk</a>
+      </div>
+    </section>
+
+    <!-- Short about teaser — full About & Experience on separate page -->
+    <section class="fade-in">
+      <div class="container container--narrow">
+        <h2>About</h2>
+        <p class="text--muted">I am Tonika, a Linguistics Graduate interested in sociolinguistics, anthropological linguistics and how linguistics is related to psychology, and research. I like to explore how language, culture, identity, and human behaviour interconnects with human experiences.</p>
+        <a href="about.html" class="btn btn--secondary mt--md">View About & Experience</a>
+      </div>
+    </section>
+
+    <!-- Highlights removed — moved to About page per request -->
+
+    <!-- ===== QUOTES SLIDER ===== -->
+    <section class="fade-in">
+      <div class="container">
+        <h2>Favorite Quotes</h2>
+        <div class="quote-slider" id="quote-slider">
+          <div class="quote-track" data-index="0">
+            <div class="quote-slide">
+              <div>
+                <div class="quote-text">“Language is the most massive and inclusive art we know, a mountainous and anonymous work of unconscious generations.”</div>
+                <div class="quote-author">— Edward Sapir</div>
+              </div>
+            </div>
+            <div class="quote-slide">
+              <div>
+                <div class="quote-text">“If we spoke a different language, we would perceive a somewhat different world.”</div>
+                <div class="quote-author">— Ludwig Wittgenstein</div>
+              </div>
+            </div>
+            <div class="quote-slide">
+              <div>
+                <div class="quote-text">“It is one of the aims of linguistics to define itself, to recognise what belongs within its domain. In those cases where it relies upon psychology, it will do so indirectly, remaining independent.”</div>
+                <div class="quote-author">— Ferdinand de Saussure</div>
+              </div>
+            </div>
+          </div>
+          <div class="quote-controls" aria-hidden="false">
+            <button class="quote-btn" id="quote-prev" aria-label="Previous quote">◀</button>
+            <button class="quote-btn" id="quote-next" aria-label="Next quote">▶</button>
+          </div>
+          <div class="quote-dots" id="quote-dots" role="tablist" aria-label="Quote indicators"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="fade-in">
+      <div class="container container--narrow text--center">
+        <h2>Let's Create Something Together</h2>
+        <p>Whether you have a project in mind or just want to chat about design and technology, I'd love to hear from you.</p>
+        <a href="contact.html" class="btn btn--secondary btn--lg">Get in Touch</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__copyright">&copy; 2026 Portfolio. All rights reserved.</p>
+      <ul class="footer__social">
+        <li>
+          <a href="https://github.com" class="footer__social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+            <span>💻</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://linkedin.com" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <span>🔗</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:hello@example.com" class="footer__social-link" aria-label="Email">
+            <span>✉️</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://scholar.google.com" class="footer__social-link" aria-label="Google Scholar" target="_blank" rel="noopener noreferrer">
+            <span>📚</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

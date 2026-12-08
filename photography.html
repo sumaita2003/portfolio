@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Photography — visual explorations and moments captured">
+  <title>Photography — Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-xl);
+      margin-bottom: var(--space-3xl);
+    }
+
+    .gallery__item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      background-color: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .gallery__item:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .gallery__image {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery__overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition-base);
+      cursor: pointer;
+      font-size: var(--font-size-2xl);
+    }
+
+    .gallery__item:hover .gallery__overlay {
+      opacity: 1;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.95);
+      z-index: var(--z-modal);
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .lightbox__container {
+      position: relative;
+      width: 90%;
+      max-width: 900px;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox__image {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-lg);
+    }
+
+    .lightbox__close {
+      position: absolute;
+      top: -50px;
+      right: 0;
+      background: none;
+      border: none;
+      color: white;
+      font-size: var(--font-size-3xl);
+      cursor: pointer;
+      padding: var(--space-md);
+      transition: color var(--transition-fast);
+    }
+
+    .lightbox__close:hover {
+      color: var(--color-contrast);
+    }
+
+    .lightbox__nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      padding: var(--space-lg) var(--space-md);
+      cursor: pointer;
+      font-size: var(--font-size-xl);
+      border-radius: var(--radius-md);
+      transition: all var(--transition-fast);
+    }
+
+    .lightbox__nav:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .lightbox__prev {
+      left: var(--space-lg);
+    }
+
+    .lightbox__next {
+      right: var(--space-lg);
+    }
+
+    .lightbox__counter {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: var(--font-size-sm);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: var(--space-lg);
+      }
+
+      .lightbox__close {
+        top: var(--space-lg);
+      }
+
+      .lightbox__nav {
+        padding: var(--space-md) var(--space-sm);
+        font-size: var(--font-size-lg);
+      }
+
+      .lightbox__prev {
+        left: var(--space-md);
+      }
+
+      .lightbox__next {
+        right: var(--space-md);
+      }
+    }
+  </style>
+</head>
+<body class="page-photography">
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand">Portfolio</a>
+      <button class="navbar__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navbar-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="navbar__nav" id="navbar-menu">
+        <li><a href="index.html" class="navbar__link" data-page="index">Home</a></li>
+        <li><a href="about.html" class="navbar__link" data-page="about">About</a></li>
+        <li><a href="education.html" class="navbar__link" data-page="education">Education</a></li>
+        <li><a href="works.html" class="navbar__link" data-page="works">Works</a></li>
+        <li><a href="blog.html" class="navbar__link" data-page="blog">Blog</a></li>
+        <li><a href="photography.html" class="navbar__link" data-page="photography">Photography</a></li>
+        <li><a href="contact.html" class="navbar__link" data-page="contact">Contact</a></li>
+      </ul>
+      <button class="navbar__theme-toggle" aria-label="Toggle dark mode" id="theme-toggle">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="hero">
+      <div class="container container--narrow">
+        <h1 class="fade-in">Photography</h1>
+        <p class="fade-in">Visual explorations: landscapes, architecture, and moments of everyday beauty. Click any image to view in fullscreen.</p>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="fade-in">
+      <div class="container">
+        <div class="gallery" id="gallery">
+          <div class="gallery__item" role="button" tabindex="0" aria-label="Gallery image 1">
+            <div class="placeholder gallery__image" style="aspect-ratio: 1;">📷 Photo 1</div>
+            <div class="gallery__overlay">🔍</div>
+          </div>
+          <div class="gallery__item" role="button" tabindex="0" aria-label="Gallery image 2">
+            <div class="placeholder gallery__image" style="aspect-ratio: 1;">📷 Photo 2</div>
+            <div class="gallery__overlay">🔍</div>
+          </div>
+          <div class="gallery__item" role="button" tabindex="0" aria-label="Gallery image 3">
+            <div class="placeholder gallery__image" style="aspect-ratio: 1;">📷 Photo 3</div>
+            <div class="gallery__overlay">🔍</div>
+          </div>
+          <div class="gallery__item" role="button" tabindex="0" aria-label="Gallery image 4">
+            <div class="placeholder gallery__image" style="aspect-ratio: 1;">📷 Photo 4</div>
+            <div class="gallery__overlay">🔍</div>
+          </div>
+          <div class="gallery__item" role="button" tabindex="0" aria-label="Gallery image 5">
+            <div class="placeholder gallery__image" style="aspect-ratio: 1;">📷 Photo 5</div>
+            <div class="gallery__overlay">🔍</div>
+          </div>
+          <div class="gallery__item" role="button" tabindex="0" aria-label="Gallery image 6">
+            <div class="placeholder gallery__image" style="aspect-ratio: 1;">📷 Photo 6</div>
+            <div class="gallery__overlay">🔍</div>
+          </div>
+          <div class="gallery__item" role="button" tabindex="0" aria-label="Gallery image 7">
+            <div class="placeholder gallery__image" style="aspect-ratio: 1;">📷 Photo 7</div>
+            <div class="gallery__overlay">🔍</div>
+          </div>
+          <div class="gallery__item" role="button" tabindex="0" aria-label="Gallery image 8">
+            <div class="placeholder gallery__image" style="aspect-ratio: 1;">📷 Photo 8</div>
+            <div class="gallery__overlay">🔍</div>
+          </div>
+          <div class="gallery__item" role="button" tabindex="0" aria-label="Gallery image 9">
+            <div class="placeholder gallery__image" style="aspect-ratio: 1;">📷 Photo 9</div>
+            <div class="gallery__overlay">🔍</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT PHOTOGRAPHY ===== -->
+    <section class="fade-in">
+      <div class="container container--narrow">
+        <h2>About This Series</h2>
+        <p>Photography is how I slow down and observe the world more intentionally. These images capture moments and perspectives that fascinate me — from architectural details to natural landscapes to fleeting moments of light.</p>
+        <p>Most of these photos were taken with a focus on composition, light, and storytelling rather than technical perfection. I believe the best camera is the one you have with you.</p>
+        <p>Follow my photography journey on <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a> for more recent work.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Image lightbox">
+    <button class="lightbox__close" aria-label="Close lightbox">✕</button>
+    <div class="lightbox__container">
+      <img class="lightbox__image" src="" alt="" id="lightbox-image">
+      <button class="lightbox__nav lightbox__prev" aria-label="Previous image">‹</button>
+      <button class="lightbox__nav lightbox__next" aria-label="Next image">›</button>
+      <div class="lightbox__counter"><span id="lightbox-counter"></span></div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__copyright">&copy; 2026 Portfolio. All rights reserved.</p>
+      <ul class="footer__social">
+        <li>
+          <a href="https://github.com" class="footer__social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+            <span>💻</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://linkedin.com" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <span>🔗</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:hello@example.com" class="footer__social-link" aria-label="Email">
+            <span>✉️</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://scholar.google.com" class="footer__social-link" aria-label="Google Scholar" target="_blank" rel="noopener noreferrer">
+            <span>📚</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/page-photography.js"></script>
+</body>
+</html>
